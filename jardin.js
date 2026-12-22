@@ -38,7 +38,6 @@ function Jardin(lona, siembra) {
   function cuadro(t, dt) {
     const { w, h, d, r } = lienzo(lona), k = Math.round(w / 40) + '|' + Math.round(h / 80); if (k !== clave) { clave = k; ts = siembra(w, h); if (nace !== null && ultimo) ts.forEach(q => q.espera = 0); }
     nace ??= t; ultimo = t; const px = P.x - r.left, py = P.y - r.top, sobre = P.activo && !P.dedo ? cerca(P.x, P.y) : null;
-    lona.parentElement.style.cursor = sobre ? 'pointer' : '';
     for (const q of ts) {
       if (reducido) { q.g = 1; q.th = q.c; } else {
         if (t - nace > q.espera) q.edad += dt; q.g = brota(q.edad / 1.5);
@@ -62,7 +61,7 @@ function Jardin(lona, siembra) {
     x.globalAlpha = 1;
   }
   escena(lona, cuadro);
-  return { cerca, corta(q) { const r = lona.getBoundingClientRect(), p = punta(q), res = { x: p[0] + r.left, y: p[1] + r.top, s: q.s, f: q.f }; q.edad = -.9; q.g = 0; q.th = q.c; q.v = 0; q.f = TODAS[Math.random() * TODAS.length | 0]; return res; }, sacude(q, f) { q.v += f; q.ve += 3; }, viento(cx) { const r = lona.getBoundingClientRect(); for (const q of ts) { const dx = q.x - (cx - r.left); q.v += Math.sign(dx || 1) * 4.5 * Math.exp(-Math.abs(dx) / (r.width * .3)); } } };
+  return { cerca, sacude(q, f) { q.v += f; q.ve += 3; }, viento(cx) { const r = lona.getBoundingClientRect(); for (const q of ts) { const dx = q.x - (cx - r.left); q.v += Math.sign(dx || 1) * 4.5 * Math.exp(-Math.abs(dx) / (r.width * .3)); } } };
 }
 const planta = (rnd, o) => ({ v: 0, vg: 0, gi: 0, e: 1, ve: 0, g: 0, edad: 0, espera: 0, th: 0, r: (rnd() - .5) * .3, ...o, th: o.c });
 
@@ -145,15 +144,10 @@ D.logo($('#logo'), { fuerza: .5 });
 D.carga(['tallo', 'hoja-izq', 'hoja-der', ...TODAS, ...Object.keys(D.papeles).flatMap(p => [`papel-${p}`, `papel-${p}-frente`])]).then(() => {
   const j = Jardin($('#jardin'), valle), cesta = $('#cesta'), mini = $('canvas', cesta), lona = $('.jardin');
   Jardin($('#borde'), borde);
-  const pintaCesta = () => { const x = mini.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 192, 192); D.miniRamo(x, 192, ramo.flores, ramo.papel); $('b', cesta).textContent = `${ramo.flores.length} de ${D.MAX} flores`; };
-  D.oye('ramo', pintaCesta); pintaCesta();
+  D.miniRamo(mini.getContext('2d'), 192, D.conjuntos[1][1], 'rosa'); // ramo de ejemplo, no cambia
   lona.addEventListener('click', e => {
     if (e.target.closest('a, .logo')) return; const q = j.cerca(e.clientX, e.clientY);
-    if (!q) return j.viento(e.clientX);
-    if (ramo.flores.length + vuelos.length >= D.MAX) { j.sacude(q, 6); ramo.flores.length >= D.MAX && ramo.suma(q.f); return; }
-    const c = j.corta(q), llega = () => { ramo.suma(c.f); cesta.classList.remove('bota'); void cesta.offsetWidth; cesta.classList.add('bota'); };
-    suelta(c.x, c.y, c.f); if (reducido) return llega();
-    vuelos.push({ ...c, giro: -1.6, alto: 130, dura: 850, a: () => { const r = mini.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .35, s: 34 }; }, fin: llega }); sopla();
+    j.viento(e.clientX); if (q) j.sacude(q, 0);
   });
   new IntersectionObserver(([e]) => cesta.classList.toggle('fuera', !e.isIntersecting), { rootMargin: '-25% 0px' }).observe(lona);
   RamoVivo($('#mano'));
