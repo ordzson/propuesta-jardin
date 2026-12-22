@@ -1,0 +1,82 @@
+/* Propuesta 1 · Jardín vivo */
+.jardin { position: relative; height: 100svh; min-height: 40rem; max-height: 72rem; overflow: clip; background: linear-gradient(var(--crema) 45%, #f3dfe3 100%); }
+#jardin { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jardin__centro { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3.5rem var(--margen) 23svh; text-align: center; pointer-events: none; }
+.jardin__centro > a, .jardin__centro > .logo { pointer-events: auto; }
+.jardin__centro .logo { width: min(41rem, 80vw, 66svh); cursor: grab; }
+@media (max-width: 40rem) { .jardin__centro { padding-bottom: 31svh; } }
+.jardin h1 { font-size: clamp(1.75rem, 3.1vw, 3rem); margin: 1.1rem 0 1.4rem; }
+.jardin__pista { margin-top: .9rem; font-weight: 560; font-size: 1rem; color: var(--tinta-2); }
+
+.cabeza { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-inline: var(--margen); max-width: 100rem; margin-inline: auto; }
+.cabeza p { max-width: 36ch; margin-bottom: 1rem; }
+.cabeza h1 { font-size: clamp(3.4rem, 9vw, 7.5rem); }
+.colgados { padding-block: var(--aire) calc(var(--aire) * .8); overflow: clip; }
+.tienda { padding: calc(var(--barra) + clamp(1.5rem, 4vw, 3.5rem)) 0 var(--aire); overflow: clip; }
+.tienda > .nota { padding-inline: var(--margen); margin-top: 2rem; }
+.cabeza--tienda .fichas { justify-content: flex-end; }
+@media (max-width: 56rem) { .cabeza { grid-template-columns: 1fr; } .cabeza--tienda .fichas { justify-content: flex-start; } }
+
+/* El tendedero: un limpiapipas largo del que cuelgan las fotos */
+.cuerdas { margin-top: clamp(1.5rem, 4vw, 3rem); display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.cuerda { position: relative; display: flex; justify-content: center; gap: clamp(1rem, 3.2vw, 3.5rem); padding: 0 var(--margen); }
+.cuerda canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 9rem; pointer-events: none; }
+.colgado { flex: 0 1 23rem; padding-top: 3.4rem; transform-origin: 50% 1.4rem; will-change: transform; position: relative; }
+.colgado::before { content: ''; position: absolute; left: calc(50% - .45rem); top: 1.1rem; width: .9rem; height: 2.9rem; background: url(comun/img/flores/tallo.webp) center / 100% 9rem; }
+.colgado__foto { display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; background: var(--arena); box-shadow: 0 1.4rem 2.4rem rgb(77 13 31 / 16%); }
+.colgado__foto img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--salida); }
+.colgado__foto:hover img { scale: 1.05; }
+.colgado__datos { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: baseline; padding-top: 1rem; }
+.colgado__datos span { font: 500 1.4rem/1 var(--serif); font-optical-sizing: none; font-variation-settings: 'opsz' 14; font-variant-numeric: lining-nums; }
+.colgado__datos .enlace { justify-self: start; font-size: 1rem; }
+@media (max-width: 40rem) { .cuerda { gap: 1.1rem; } .colgado__datos { grid-template-columns: 1fr; } .colgado__datos h3 { font-size: 1.25rem; } .colgado__datos span { font-size: 1.2rem; } }
+
+.mano { background: var(--pasaje); color: var(--claro); display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; padding-inline: var(--margen); overflow: clip; }
+.mano canvas { width: 100%; aspect-ratio: 1; max-height: 52rem; touch-action: pan-y; }
+.mano h2 { color: var(--claro); }
+.mano p { max-width: 38ch; margin: 1.5rem 0 2rem; }
+.boton--claro { background: var(--claro); color: var(--pasaje); } .boton--claro:hover { background: #fff; }
+@media (max-width: 56rem) { .mano { grid-template-columns: 1fr; padding-block: 1.5rem 4rem; } }
+
+.proceso { padding: var(--aire) var(--margen); max-width: 100rem; margin-inline: auto; }
+.proceso h2 { max-width: 14ch; margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+.taller { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 100svh; }
+.taller__mesa { background: var(--rubor); position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; padding-top: var(--barra); overflow: hidden; }
+#mesa { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } #mesa.agarra { cursor: grabbing; }
+.taller__pista { position: absolute; bottom: 1.2rem; left: var(--margen); font-size: .95rem; color: var(--tinta-2); }
+.taller__opciones { padding: calc(var(--barra) + 1.5rem) var(--margen) 2.5rem clamp(1.25rem, 3.5vw, 3.5rem); display: grid; gap: 1.5rem; align-content: center; }
+.taller__alto { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.taller h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.flores { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); gap: .4rem; }
+.flores button { width: 100%; position: relative; font-size: .9rem; font-weight: 560; line-height: 1.2; padding: .5rem .25rem .7rem; display: grid; justify-items: center; align-content: start; gap: .5rem; height: 100%; transition: background .2s; }
+.flores button:hover { background: var(--rubor); }
+.flores button span { height: 4.8rem; display: grid; place-items: center; }
+.flores img { width: 4.9rem; height: 4.8rem; object-fit: contain; transition: transform .6s var(--resorte); filter: drop-shadow(0 .3rem .4rem rgb(60 18 34 / 22%)); }
+.flores button:hover img { transform: rotate(-12deg) scale(1.14); }
+.flores button:active img { transform: scale(.86); }
+.flores b { position: absolute; top: .35rem; right: .35rem; min-width: 1.5rem; height: 1.5rem; background: var(--accion); color: #fff8f3; font-size: .8rem; display: grid; place-items: center; }
+.taller__pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; border-top: 1px solid var(--linea); padding-top: 1.4rem; }
+.taller__pie p { display: grid; gap: .4rem; font-size: .95rem; line-height: 1.4; color: var(--tinta-2); }
+.taller__pie .precio { font-size: 2.4rem; color: var(--tinta); }
+.taller__pie .boton { flex: none; }
+@media (max-width: 60rem) {
+  .taller { grid-template-columns: 1fr; }
+  .taller__mesa { position: relative; height: min(56svh, 110vw); }
+  .taller__opciones { padding: 1.75rem var(--margen) 2.5rem; }
+  .taller__pista { position: static; order: 2; padding-bottom: .6rem; font-size: .9rem; } .taller__mesa { flex-direction: column; } #mesa { flex: 1; min-height: 0; }
+}
+@media (max-width: 30rem) { .taller__pie { flex-direction: column; align-items: stretch; } .flores { grid-template-columns: repeat(4, 1fr); } .flores img { width: 4rem; height: 4rem; } .flores button span { height: 4rem; } .flores button { font-size: .82rem; } }
+
+.pie { position: relative; }
+#borde { width: 100%; height: 15rem; margin-top: -15rem; position: relative; pointer-events: none; }
+body[data-en=inicio] .proceso { padding-bottom: calc(var(--aire) + 12rem); }
+body:not([data-en=inicio]) #borde { display: none; }
+
+#aire { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-events: none; z-index: 40; }
+.cesta { position: fixed; z-index: 25; right: max(1rem, calc(var(--margen) - 1rem)); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .6rem; padding: .3rem 1.1rem .3rem .3rem; background: var(--crema); box-shadow: 0 .8rem 2rem rgb(77 13 31 / 20%); text-decoration: none; font-weight: 650; color: var(--titulo); font-size: .95rem; line-height: 1.35; transition: translate .5s var(--salida), opacity .3s, visibility .3s; }
+.cesta canvas { width: 4.6rem; height: 4.6rem; background: var(--rubor); }
+.cesta b { display: block; color: var(--tinta); font-weight: 560; }
+.cesta.bota { animation: bota .6s var(--resorte); }
+@keyframes bota { from { transform: scale(1.12) rotate(-2deg); } }
+body:not([data-en=inicio]) .cesta, .cesta.fuera { opacity: 0; visibility: hidden; translate: 0 2rem; }
